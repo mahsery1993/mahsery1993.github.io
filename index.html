@@ -1,67 +1,809 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PawPop - Bubble Shooter</title>
+  <title>PawPop - Bubble Shooter | Official Page</title>
+  <meta name="description" content="Aim, bounce, and pop bubbles across 300 handcrafted levels and 6 game modes in PawPop - Bubble Shooter for Android." />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
   <style>
+    :root {
+      --sky-top: #0197fd;
+      --sky-mid: #4fc3ff;
+      --meadow: #7cd86a;
+      --cream: #fffdf7;
+      --cream-soft: #f7f1e3;
+      --wood-dark: #4e2105;
+      --wood-mid: #7d3e14;
+      --gold: #f5b921;
+      --gold-deep: #d18a08;
+      --accent-orange: #e45a1e;
+      --accent-green: #229a42;
+      --accent-green-dark: #17732f;
+      --text-main: #2b1a0e;
+      --text-muted: #664934;
+      --border-warm: #e4d1ad;
+      --shadow-lg: 0 20px 45px rgba(20, 42, 70, 0.18);
+      --shadow-md: 0 10px 24px rgba(20, 42, 70, 0.12);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(180deg, #0197FD 0%, #5AC8FA 55%, #88E07B 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+      color: var(--text-main);
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 26%, #d9f3ff 60%, var(--cream-soft) 100%);
       min-height: 100vh;
+      line-height: 1.65;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(1, 134, 224, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 800;
+      font-size: 19px;
+      letter-spacing: 0.2px;
+    }
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.95);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: opacity 0.2s;
+    }
+    .nav-links a:hover { opacity: 0.8; }
+    .lang-btn {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .lang-btn:hover { background: rgba(255, 255, 255, 0.3); transform: translateY(-1px); }
+
+    /* Hero */
+    .hero {
+      padding: 52px 0 36px;
+      text-align: center;
+    }
+    .hero-card {
+      background: rgba(255, 253, 247, 0.94);
+      border: 3px solid rgba(245, 185, 33, 0.65);
+      border-radius: 30px;
+      padding: 40px 28px 34px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-icon {
+      width: 112px;
+      height: 112px;
+      border-radius: 26px;
+      border: 4px solid #fff;
+      box-shadow: 0 12px 26px rgba(20, 42, 70, 0.22);
+      margin-bottom: 18px;
+    }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 16px 0 22px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--cream-soft);
+      border: 1px solid var(--border-warm);
+      color: var(--wood-dark);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    h1 {
+      font-size: clamp(28px, 4.5vw, 44px);
+      line-height: 1.18;
+      color: var(--wood-dark);
+      margin-bottom: 12px;
+      font-weight: 900;
+    }
+    h1 span { color: var(--accent-orange); }
+    .hero p.lead {
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: clamp(15px, 2vw, 18px);
+      color: var(--text-muted);
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 26px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 15px;
+      padding: 13px 24px;
+      border-radius: 14px;
+      transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.03); }
+    .btn-primary {
+      background: linear-gradient(180deg, #31c355 0%, var(--accent-green) 100%);
+      color: #fff;
+      box-shadow: 0 5px 0 var(--accent-green-dark), 0 10px 20px rgba(34, 154, 66, 0.25);
+    }
+    .btn-secondary {
+      background: linear-gradient(180deg, #ffe072 0%, var(--gold) 100%);
+      color: var(--wood-dark);
+      box-shadow: 0 5px 0 var(--gold-deep), 0 10px 18px rgba(209, 138, 8, 0.2);
+    }
+    .btn-outline {
+      background: #fff;
+      color: var(--wood-dark);
+      border: 2px solid var(--border-warm);
+    }
+
+    /* Feature Banner */
+    .banner-wrap {
+      margin-top: 30px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      box-shadow: var(--shadow-lg);
+      background: #0197fd;
+    }
+    .banner-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0 12px;
+    }
+    .section-head {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .section-head h2 {
+      font-size: clamp(24px, 3.2vw, 34px);
+      color: var(--wood-dark);
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+    .section-head p {
+      color: var(--text-muted);
+      max-width: 620px;
+      margin: 0 auto;
+      font-size: 15px;
+    }
+
+    /* Features Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .feature-card {
+      background: var(--cream);
+      border: 2px solid var(--border-warm);
+      border-radius: 20px;
+      padding: 22px 20px;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.2s;
+    }
+    .feature-card:hover { transform: translateY(-4px); }
+    .feature-emoji {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--cream-soft);
+      border: 1.5px solid var(--border-warm);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
-      color: #2B1A0E;
+      font-size: 24px;
+      margin-bottom: 12px;
     }
-    .card {
-      background: #FFFDF7;
-      border: 3px solid #D9A441;
-      border-radius: 24px;
-      max-width: 440px;
-      width: 100%;
-      padding: 36px 28px;
-      text-align: center;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+    .feature-card h3 {
+      font-size: 17px;
+      color: var(--wood-dark);
+      margin-bottom: 6px;
+      font-weight: 800;
     }
-    h1 { font-size: 28px; color: #D9531E; margin-bottom: 10px; }
-    p { font-size: 15px; line-height: 1.6; color: #5C4033; margin-bottom: 22px; }
-    .links { display: flex; flex-direction: column; gap: 12px; }
-    a {
+    .feature-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Game Modes */
+    .modes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .mode-pill {
+      background: #fff;
+      border: 2px solid var(--border-warm);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      box-shadow: 0 6px 16px rgba(20, 42, 70, 0.06);
+    }
+    .mode-icon {
+      font-size: 24px;
+      line-height: 1;
+      margin-top: 2px;
+    }
+    .mode-pill strong {
       display: block;
+      font-size: 15px;
+      color: var(--wood-dark);
+      margin-bottom: 2px;
+    }
+    .mode-pill span {
+      display: block;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Screenshots */
+    .shots-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .shot-card {
+      background: var(--cream);
+      border: 2px solid var(--border-warm);
+      border-radius: 22px;
+      padding: 10px;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .shot-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+    .shot-frame {
+      border-radius: 15px;
+      overflow: hidden;
+      background: #0197fd;
+      aspect-ratio: 9 / 19.5;
+    }
+    .shot-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .shot-caption {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--wood-dark);
+      padding: 10px 6px 4px;
+    }
+
+    /* Info Strip */
+    .info-box {
+      background: linear-gradient(135deg, var(--wood-mid) 0%, var(--wood-dark) 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 28px 26px;
+      margin-top: 44px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow: var(--shadow-lg);
+    }
+    .info-box h3 {
+      font-size: 21px;
+      margin-bottom: 6px;
+      color: #ffe27a;
+    }
+    .info-box p {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 560px;
+    }
+    .info-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 52px;
+      padding: 28px 0 38px;
+      border-top: 1px solid var(--border-warm);
+      background: rgba(255, 253, 247, 0.72);
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+    .footer-links a {
+      color: var(--wood-dark);
       text-decoration: none;
       font-weight: 700;
-      padding: 13px 18px;
-      border-radius: 14px;
-      font-size: 15px;
     }
-    .btn-primary {
-      background: #28A745;
+    .footer-links a:hover { text-decoration: underline; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-height: 88vh;
+      max-width: 92vw;
+      border-radius: 18px;
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      background: rgba(255, 255, 255, 0.2);
       color: #fff;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 22px;
+      font-weight: 700;
+      cursor: pointer;
     }
-    .btn-secondary {
-      background: #F4EAD5;
-      color: #5C2A0A;
-      border: 1px solid #DEC8A4;
+
+    @media (max-width: 900px) {
+      .grid-3, .modes-grid { grid-template-columns: repeat(2, 1fr); }
+      .shots-grid { grid-template-columns: repeat(2, 1fr); }
     }
-    .footer {
-      margin-top: 22px;
-      font-size: 12px;
-      color: #8A7360;
+    @media (max-width: 600px) {
+      .nav-links a { display: none; }
+      .grid-3, .modes-grid { grid-template-columns: 1fr; }
+      .hero-card { padding: 30px 18px 26px; }
+      .info-box { padding: 22px 18px; }
+      .footer-inner { flex-direction: column; text-align: center; }
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>PawPop - Bubble Shooter</h1>
-    <p>Official developer page for PawPop - Bubble Shooter and our Android apps on Google Play.</p>
-    <div class="links">
-      <a class="btn-primary" href="https://mahsery1993.github.io/privacy-policies/privacy_policy_pawpop_bubble_shooter.html">Privacy Policy</a>
-      <a class="btn-secondary" href="mailto:mahsery199348@gmail.com">Contact Support</a>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <img src="assets/icon.png" alt="PawPop Icon" />
+        <span>PawPop</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features" data-i18n="nav_features">Features</a>
+        <a href="#modes" data-i18n="nav_modes">Modes</a>
+        <a href="#screenshots" data-i18n="nav_shots">Screenshots</a>
+        <a href="https://mahsery1993.github.io/privacy-policies/privacy_policy_pawpop_bubble_shooter.html" data-i18n="nav_privacy">Privacy</a>
+        <button class="lang-btn" id="langToggle" type="button">العربية</button>
+      </div>
     </div>
-    <div class="footer">© 2026 mahsery1993</div>
+  </header>
+
+  <main id="top" class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-card">
+        <img class="hero-icon" src="assets/icon.png" alt="PawPop - Bubble Shooter App Icon" />
+        <h1 data-i18n-html="hero_title"><span>PawPop</span> - Bubble Shooter</h1>
+        <p class="lead" data-i18n="hero_lead">
+          Aim, bounce off walls, and trigger colorful bubble cascades across 300 handcrafted levels, 6 exciting game modes, and upgradeable animal heroes on Android.
+        </p>
+
+        <div class="badge-row">
+          <span class="pill" data-i18n="pill_levels">🎯 300 Levels</span>
+          <span class="pill" data-i18n="pill_modes">🎮 6 Game Modes</span>
+          <span class="pill" data-i18n="pill_heroes">🦊 Upgradeable Heroes</span>
+          <span class="pill" data-i18n="pill_lang">🌐 English &amp; Arabic</span>
+          <span class="pill" data-i18n="pill_android">📱 Android 7.0+</span>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#screenshots" data-i18n="cta_shots">View Screenshots</a>
+          <a class="btn btn-secondary" href="https://mahsery1993.github.io/privacy-policies/privacy_policy_pawpop_bubble_shooter.html" data-i18n="cta_privacy">Privacy Policy</a>
+          <a class="btn btn-outline" href="mailto:mahsery199348@gmail.com" data-i18n="cta_support">Contact Support</a>
+        </div>
+      </div>
+
+      <div class="banner-wrap">
+        <img src="assets/feature-graphic.jpg" alt="PawPop - Bubble Shooter Banner" />
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+      <div class="section-head">
+        <h2 data-i18n="feat_heading">Why Players Love PawPop</h2>
+        <p data-i18n="feat_sub">Designed for smooth aiming, vibrant art, rewarding progression, and quick fun anywhere.</p>
+      </div>
+      <div class="grid-3">
+        <div class="feature-card">
+          <div class="feature-emoji">🗺️</div>
+          <h3 data-i18n="f1_title">300 Handcrafted Levels</h3>
+          <p data-i18n="f1_desc">Journey along a colorful saga map through themed worlds filled with milestone chests, star rewards, and challenging boss stages.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-emoji">🦊</div>
+          <h3 data-i18n="f2_title">Cute Animal Heroes</h3>
+          <p data-i18n="f2_desc">Unlock and upgrade Fox, Rabbit, Owl, Cat, and Panda to gain helpful gameplay bonuses, longer aim guides, and score boosts.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-emoji">🔥</div>
+          <h3 data-i18n="f3_title">Super Charge &amp; Boosters</h3>
+          <p data-i18n="f3_desc">Combine Color Balls, Bombs, and Fireballs, fill your Super Charge meter on combos, and trigger satisfying chain explosions.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-emoji">🎁</div>
+          <h3 data-i18n="f4_title">Daily Rewards &amp; Wheel</h3>
+          <p data-i18n="f4_desc">Claim daily login gifts, spin the Lucky Wheel, complete Quests, and open Star Chests to keep your coin and booster stash growing.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-emoji">🎨</div>
+          <h3 data-i18n="f5_title">Custom Skins &amp; Themes</h3>
+          <p data-i18n="f5_desc">Switch between vibrant background themes and bubble skins, with built-in colorblind-friendly symbols for comfortable play.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-emoji">🌐</div>
+          <h3 data-i18n="f6_title">Full English &amp; Arabic UI</h3>
+          <p data-i18n="f6_desc">Built with complete LTR/RTL support so you can switch seamlessly between English and Arabic right inside Settings.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game Modes -->
+    <section id="modes">
+      <div class="section-head">
+        <h2 data-i18n="modes_heading">6 Ways to Play</h2>
+        <p data-i18n="modes_sub">Pick a relaxing session or chase your next high score across every mode.</p>
+      </div>
+      <div class="modes-grid">
+        <div class="mode-pill">
+          <div class="mode-icon">⭐</div>
+          <div>
+            <strong data-i18n="m1_title">Adventure Saga</strong>
+            <span data-i18n="m1_desc">300 stages, 3-star goals, and milestone gifts.</span>
+          </div>
+        </div>
+        <div class="mode-pill">
+          <div class="mode-icon">📅</div>
+          <div>
+            <strong data-i18n="m2_title">Daily Challenge</strong>
+            <span data-i18n="m2_desc">A fresh stage every day with streak bonuses.</span>
+          </div>
+        </div>
+        <div class="mode-pill">
+          <div class="mode-icon">⏱️</div>
+          <div>
+            <strong data-i18n="m3_title">Time Attack</strong>
+            <span data-i18n="m3_desc">60-second fast-paced bubble popping blitz.</span>
+          </div>
+        </div>
+        <div class="mode-pill">
+          <div class="mode-icon">♾️</div>
+          <div>
+            <strong data-i18n="m4_title">Endless Mode</strong>
+            <span data-i18n="m4_desc">Play continuously and beat your best score.</span>
+          </div>
+        </div>
+        <div class="mode-pill">
+          <div class="mode-icon">🧘</div>
+          <div>
+            <strong data-i18n="m5_title">Zen Mode</strong>
+            <span data-i18n="m5_desc">Stress-free popping with zero time pressure.</span>
+          </div>
+        </div>
+        <div class="mode-pill">
+          <div class="mode-icon">🧩</div>
+          <div>
+            <strong data-i18n="m6_title">Mini Puzzle</strong>
+            <span data-i18n="m6_desc">Clever bite-sized puzzles with smart hints.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screenshots -->
+    <section id="screenshots">
+      <div class="section-head">
+        <h2 data-i18n="shots_heading">In-Game Screenshots</h2>
+        <p data-i18n="shots_sub">Tap any screenshot to view it in full size.</p>
+      </div>
+      <div class="shots-grid">
+        <div class="shot-card" onclick="openLightbox('assets/shot-menu.jpg', 'PawPop Main Menu')">
+          <div class="shot-frame">
+            <img src="assets/shot-menu.jpg" alt="PawPop Forest Main Menu" loading="lazy" />
+          </div>
+          <div class="shot-caption" data-i18n="s1_cap">Forest Home Menu</div>
+        </div>
+        <div class="shot-card" onclick="openLightbox('assets/shot-map.jpg', 'PawPop Level Map')">
+          <div class="shot-frame">
+            <img src="assets/shot-map.jpg" alt="PawPop Saga Level Map" loading="lazy" />
+          </div>
+          <div class="shot-caption" data-i18n="s2_cap">Saga Level Map</div>
+        </div>
+        <div class="shot-card" onclick="openLightbox('assets/shot-gameplay.jpg', 'PawPop Gameplay')">
+          <div class="shot-frame">
+            <img src="assets/shot-gameplay.jpg" alt="PawPop Bubble Shooter Gameplay" loading="lazy" />
+          </div>
+          <div class="shot-caption" data-i18n="s3_cap">Bubble Shooter Action</div>
+        </div>
+        <div class="shot-card" onclick="openLightbox('assets/shot-ocean.jpg', 'PawPop Ocean Theme')">
+          <div class="shot-frame">
+            <img src="assets/shot-ocean.jpg" alt="PawPop Ocean Theme Menu" loading="lazy" />
+          </div>
+          <div class="shot-caption" data-i18n="s4_cap">Unlockable Ocean Theme</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Developer & Support Strip -->
+    <div class="info-box">
+      <div>
+        <h3 data-i18n="support_title">Need Help or Have Feedback?</h3>
+        <p data-i18n="support_desc">PawPop - Bubble Shooter is actively updated with polish and new improvements. Reach out anytime for support, suggestions, or privacy questions.</p>
+      </div>
+      <div class="info-actions">
+        <a class="btn btn-secondary" href="mailto:mahsery199348@gmail.com">mahsery199348@gmail.com</a>
+        <a class="btn btn-outline" href="https://mahsery1993.github.io/privacy-policies/privacy_policy_pawpop_bubble_shooter.html" data-i18n="cta_privacy">Privacy Policy</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 PawPop - Bubble Shooter · <span>mahsery1993</span></div>
+      <div class="footer-links">
+        <a href="https://mahsery1993.github.io/privacy-policies/privacy_policy_pawpop_bubble_shooter.html" data-i18n="cta_privacy">Privacy Policy</a>
+        <a href="https://mahsery1993.github.io/app-ads.txt">app-ads.txt</a>
+        <a href="mailto:mahsery199348@gmail.com" data-i18n="cta_support">Contact Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button class="lightbox-close" type="button" onclick="closeLightbox(event)" aria-label="Close">×</button>
+    <img id="lightboxImg" src="" alt="Screenshot preview" />
   </div>
+
+  <script>
+    const translations = {
+      en: {
+        dir: "ltr",
+        toggle: "العربية",
+        nav_features: "Features",
+        nav_modes: "Modes",
+        nav_shots: "Screenshots",
+        nav_privacy: "Privacy",
+        hero_title: '<span>PawPop</span> - Bubble Shooter',
+        hero_lead: "Aim, bounce off walls, and trigger colorful bubble cascades across 300 handcrafted levels, 6 exciting game modes, and upgradeable animal heroes on Android.",
+        pill_levels: "🎯 300 Levels",
+        pill_modes: "🎮 6 Game Modes",
+        pill_heroes: "🦊 Upgradeable Heroes",
+        pill_lang: "🌐 English & Arabic",
+        pill_android: "📱 Android 7.0+",
+        cta_shots: "View Screenshots",
+        cta_privacy: "Privacy Policy",
+        cta_support: "Contact Support",
+        feat_heading: "Why Players Love PawPop",
+        feat_sub: "Designed for smooth aiming, vibrant art, rewarding progression, and quick fun anywhere.",
+        f1_title: "300 Handcrafted Levels",
+        f1_desc: "Journey along a colorful saga map through themed worlds filled with milestone chests, star rewards, and challenging boss stages.",
+        f2_title: "Cute Animal Heroes",
+        f2_desc: "Unlock and upgrade Fox, Rabbit, Owl, Cat, and Panda to gain helpful gameplay bonuses, longer aim guides, and score boosts.",
+        f3_title: "Super Charge & Boosters",
+        f3_desc: "Combine Color Balls, Bombs, and Fireballs, fill your Super Charge meter on combos, and trigger satisfying chain explosions.",
+        f4_title: "Daily Rewards & Wheel",
+        f4_desc: "Claim daily login gifts, spin the Lucky Wheel, complete Quests, and open Star Chests to keep your coin and booster stash growing.",
+        f5_title: "Custom Skins & Themes",
+        f5_desc: "Switch between vibrant background themes and bubble skins, with built-in colorblind-friendly symbols for comfortable play.",
+        f6_title: "Full English & Arabic UI",
+        f6_desc: "Built with complete LTR/RTL support so you can switch seamlessly between English and Arabic right inside Settings.",
+        modes_heading: "6 Ways to Play",
+        modes_sub: "Pick a relaxing session or chase your next high score across every mode.",
+        m1_title: "Adventure Saga",
+        m1_desc: "300 stages, 3-star goals, and milestone gifts.",
+        m2_title: "Daily Challenge",
+        m2_desc: "A fresh stage every day with streak bonuses.",
+        m3_title: "Time Attack",
+        m3_desc: "60-second fast-paced bubble popping blitz.",
+        m4_title: "Endless Mode",
+        m4_desc: "Play continuously and beat your best score.",
+        m5_title: "Zen Mode",
+        m5_desc: "Stress-free popping with zero time pressure.",
+        m6_title: "Mini Puzzle",
+        m6_desc: "Clever bite-sized puzzles with smart hints.",
+        shots_heading: "In-Game Screenshots",
+        shots_sub: "Tap any screenshot to view it in full size.",
+        s1_cap: "Forest Home Menu",
+        s2_cap: "Saga Level Map",
+        s3_cap: "Bubble Shooter Action",
+        s4_cap: "Unlockable Ocean Theme",
+        support_title: "Need Help or Have Feedback?",
+        support_desc: "PawPop - Bubble Shooter is actively updated with polish and new improvements. Reach out anytime for support, suggestions, or privacy questions."
+      },
+      ar: {
+        dir: "rtl",
+        toggle: "English",
+        nav_features: "المميزات",
+        nav_modes: "الأوضاع",
+        nav_shots: "الصور",
+        nav_privacy: "الخصوصية",
+        hero_title: '<span>باو بوب</span> - تفجير الفقاعات',
+        hero_lead: "صوّب بذكاء، ارتدّ بالفقاعات عن الجدران، وأطلق سلاسل التفجير الملونة عبر 300 مرحلة متدرجة و6 أوضاع لعب ممتعة مع أبطال قابلين للترقية على أندرويد.",
+        pill_levels: "🎯 300 مرحلة",
+        pill_modes: "🎮 6 أوضاع لعب",
+        pill_heroes: "🦊 أبطال قابلون للترقية",
+        pill_lang: "🌐 عربي وإنجليزي",
+        pill_android: "📱 Android 7.0+",
+        cta_shots: "شاهد الصور",
+        cta_privacy: "سياسة الخصوصية",
+        cta_support: "تواصل مع الدعم",
+        feat_heading: "لماذا يحب اللاعبون باو بوب؟",
+        feat_sub: "مصممة لتصويب سلس ورسوم مشرقة وتقدم مجزٍ ومتعة سريعة في أي وقت.",
+        f1_title: "300 مرحلة متنوعة",
+        f1_desc: "انطلق على خريطة المراحل عبر عوالم ملونة مليئة بصناديق الهدايا ومكافآت النجوم ومراحل الزعماء المشوّقة.",
+        f2_title: "أبطال بقدرات خاصة",
+        f2_desc: "افتح وطوّر الثعلب والأرنب والبومة والقطة والباندا للحصول على مزايا إضافية وخط تصويب أطول ونقاط مضاعفة.",
+        f3_title: "طاقة فائقة ومعزّزات قوية",
+        f3_desc: "اجمع بين الكرة الملونة والقنبلة وكرة النار، واملأ شريط الطاقة الفائقة مع التتاليات لإطلاق انفجارات مذهلة.",
+        f4_title: "هدايا يومية وعجلة الحظ",
+        f4_desc: "استلم الهدايا اليومية، أدر عجلة الحظ، أنجز المهام وافتح صناديق النجوم لتجمع المزيد من العملات والمعزّزات.",
+        f5_title: "مظاهر وخلفيات متعددة",
+        f5_desc: "بدّل بين خلفيات اللعبة ومظاهر الفقاعات المتنوعة مع دعم رموز عمى الألوان لتجربة لعب مريحة.",
+        f6_title: "واجهة عربية وإنجليزية كاملة",
+        f6_desc: "دعم متكامل لاتجاه RTL و LTR مع إمكانية التبديل بين العربية والإنجليزية بضغطة واحدة من الإعدادات.",
+        modes_heading: "6 أوضاع لعب متنوعة",
+        modes_sub: "اختر جلسة هادئة أو نافس على أعلى نتيجة في الوضع الذي تفضله.",
+        m1_title: "مغامرة المراحل",
+        m1_desc: "300 مرحلة بأهداف 3 نجوم وصناديق هدايا.",
+        m2_title: "تحدي اليوم",
+        m2_desc: "مرحلة جديدة يومياً مع مكافآت سلسلة الانتصارات.",
+        m3_title: "سباق الزمن",
+        m3_desc: "60 ثانية من التفجير السريع والتحدي الحماسي.",
+        m4_title: "الوضع اللانهائي",
+        m4_desc: "استمر في اللعب وحطّم أعلى نتيجة لديك.",
+        m5_title: "وضع الاسترخاء (Zen)",
+        m5_desc: "تفجير مريح بدون ضغط وقت أو حركات.",
+        m6_title: "ألغاز سريعة",
+        m6_desc: "ألغاز ذكية مختصرة مع تلميحات مساعدة.",
+        shots_heading: "لقطات من داخل اللعبة",
+        shots_sub: "اضغط على أي صورة لعرضها بالحجم الكامل.",
+        s1_cap: "القائمة الرئيسية - الغابة",
+        s2_cap: "خريطة المراحل",
+        s3_cap: "لقطة من اللعب",
+        s4_cap: "ثيم المحيط القابل للفتح",
+        support_title: "هل لديك سؤال أو اقتراح؟",
+        support_desc: "لعبة PawPop - Bubble Shooter يتم تطويرها وتحديثها باستمرار. تواصل معنا في أي وقت للدعم الفني أو الاقتراحات أو استفسارات الخصوصية."
+      }
+    };
+
+    let currentLang = "en";
+    const toggleBtn = document.getElementById("langToggle");
+
+    function applyLanguage(lang) {
+      const t = translations[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+      toggleBtn.textContent = t.toggle;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key]) el.textContent = t[key];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-html");
+        if (t[key]) el.innerHTML = t[key];
+      });
+      currentLang = lang;
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      applyLanguage(currentLang === "en" ? "ar" : "en");
+    });
+
+    function openLightbox(src, alt) {
+      const lb = document.getElementById("lightbox");
+      const img = document.getElementById("lightboxImg");
+      img.src = src;
+      img.alt = alt || "";
+      lb.classList.add("open");
+    }
+
+    function closeLightbox(event) {
+      if (event.target.id === "lightbox" || event.target.classList.contains("lightbox-close")) {
+        document.getElementById("lightbox").classList.remove("open");
+      }
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        document.getElementById("lightbox").classList.remove("open");
+      }
+    });
+  </script>
 </body>
 </html>
